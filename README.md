@@ -12,7 +12,7 @@
 
 файлы JS - логика, физика и анимации
 
-Ссылка на сайт - https://bolnoi-main.github.io/Sibgau\_physics\_lab1/
+Ссылка на сайт - https://bolnoi-main.github.io/Sibgau_physics_lab1
 
 КАК ПОЛЬЗОВАТЬСЯ СТЕНДОМ
 
