@@ -9,6 +9,7 @@
 Запуск через index.html
 
 файлы CSS - внешний вид и оформление
+
 файлы JS - логика, физика и анимации
 
 Ссылка на сайт - https://bolnoi-main.github.io/Sibgau\_physics\_lab1/
