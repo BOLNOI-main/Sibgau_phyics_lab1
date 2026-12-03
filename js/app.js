@@ -15,6 +15,12 @@
     document.getElementById('statusP2').textContent = p2Text;
     document.getElementById('statusJ').textContent = activeMa + ' мА (' + (activeMa / 1000).toFixed(3) + ' А)';
     document.getElementById('digitalHint').textContent = activeMa + ' мА';
+
+    // Блокировка кнопок записи в зависимости от положения П2 и питания K
+    const canRecordRight = app.state.power && app.state.polarity === 1 && app.state.targetMa > 0;
+    const canRecordLeft = app.state.power && app.state.polarity === -1 && app.state.targetMa > 0;
+    document.getElementById('btnRecordRight').disabled = !canRecordRight;
+    document.getElementById('btnRecordLeft').disabled = !canRecordLeft;
   }
 
   function setPotentiometerMa(ma) {

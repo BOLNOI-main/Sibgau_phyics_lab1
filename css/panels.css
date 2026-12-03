@@ -208,4 +208,8 @@
   .pdf-window { height: 94vh; }
   .pdf-header { padding: 8px 10px; font-size: 12px; }
 }
-
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  pointer-events: none;
+}
