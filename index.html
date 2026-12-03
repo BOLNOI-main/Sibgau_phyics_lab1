@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стенд ЛР №1 СибГАУ — Тангенс-гальванометр</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/controls.css">
+  <link rel="stylesheet" href="css/panels.css">
+</head>
+<body>
+
+<div class="lab-board">
+  <div class="rivet tl"></div>
+  <div class="rivet tr"></div>
+  <div class="rivet bl"></div>
+  <div class="rivet br"></div>
+
+  <!-- ЛЕВАЯ ЗОНА: Батарея E, тумблер K, Миллиамперметр, Потенциометр П1 -->
+  <div class="left-zone">
+    <svg class="circuit-svg" viewBox="0 0 330 540">
+      <line x1="25" y1="210" x2="65" y2="210" stroke="#181c1a" stroke-width="3"/>
+      <line x1="33" y1="220" x2="57" y2="220" stroke="#181c1a" stroke-width="5"/>
+      <line x1="25" y1="232" x2="65" y2="232" stroke="#181c1a" stroke-width="3"/>
+      <line x1="33" y1="242" x2="57" y2="242" stroke="#181c1a" stroke-width="5"/>
+      <polyline points="45,210 45,95 118,95" fill="none" stroke="#181c1a" stroke-width="2.5"/>
+      <line x1="45" y1="242" x2="45" y2="295" stroke="#181c1a" stroke-width="2.5"/>
+      <polyline points="45,365 45,515 195,515 195,470" fill="none" stroke="#181c1a" stroke-width="2.5"/>
+      <polyline points="274,95 330,95" fill="none" stroke="#181c1a" stroke-width="2.5"/>
+      <polyline points="263,345 305,345 305,135 330,135" fill="none" stroke="#181c1a" stroke-width="2.5"/>
+      <polyline points="263,405 330,405" fill="none" stroke="#181c1a" stroke-width="2.5"/>
+      <circle cx="305" cy="345" r="4" fill="#181c1a"/>
+    </svg>
+
+    <div class="stencil-label" style="position:absolute; left:72px; top:214px; font-size:24px;">E</div>
+    <div class="stencil-label" style="position:absolute; left:24px; top:190px; font-size:16px;">−</div>
+    <div class="stencil-label" style="position:absolute; left:24px; top:246px; font-size:16px;">+</div>
+
+    <div class="switch-k-wrap">
+      <span class="stencil-label" style="font-size:22px;">K</span>
+      <div class="metal-toggle off" id="toggleK" title="Включить / выключить питание">
+        <div class="nut"></div>
+        <div class="bat"></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:26px;">
+        <span class="stencil-label" style="font-size:15px;">ВКЛ</span>
+        <span class="stencil-label" style="font-size:15px;">ВЫКЛ</span>
+      </div>
+    </div>
+
+    <div class="analog-meter">
+      <div class="meter-window">
+        <canvas id="meterCanvas" width="132" height="94"></canvas>
+      </div>
+      <div class="meter-bottom">
+        <span class="red-v-mark">V</span>
+        <span id="digitalHint" style="font-size:11px; font-weight:bold; color:#3f3a2c;">0 мА</span>
+        <div class="zero-screw"></div>
+      </div>
+    </div>
+
+    <div class="pot-box">
+      <div class="vent-slots">
+        <div class="vent-slot short"></div>
+        <div class="vent-slot"></div>
+        <div class="vent-slot"></div>
+        <div class="vent-slot"></div>
+        <div class="vent-slot"></div>
+        <div class="vent-slot short"></div>
+      </div>
+      <div class="stencil-label" style="position:absolute; right:14px; top:92px; font-size:19px;">П<sub style="font-size:12px;">1</sub></div>
+      <div class="knob-area" style="margin-top:18px;">
+        <div class="rotary-knob" id="potKnob" title="Крутите мышкой или колесиком">
+          <div class="knob-pointer"></div>
+          <div class="knob-cap"></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; margin-top:8px;">
+        <button type="button" class="mini-btn" id="potMinusBtn">−5 мА</button>
+        <button type="button" class="mini-btn" id="potPlusBtn">+5 мА</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЦЕНТРАЛЬНАЯ ЗОНА: Переключатель П2, Катушка Т.Г., Компас и Варианты -->
+  <div class="center-zone">
+    <div class="coil-and-p2">
+      <div class="p2-unit">
+        <div class="stencil-label" style="font-size:22px;">П<sub style="font-size:14px;">2</sub></div>
+        <div class="p2-switch-box">
+          <svg width="78" height="96" viewBox="0 0 78 96">
+            <line x1="0" y1="20" x2="24" y2="20" stroke="#181c1a" stroke-width="2.5"/>
+            <line x1="0" y1="76" x2="24" y2="76" stroke="#181c1a" stroke-width="2.5"/>
+            <line x1="24" y1="20" x2="54" y2="76" stroke="#181c1a" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="24" y1="76" x2="54" y2="20" stroke="#181c1a" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle cx="24" cy="20" r="4" fill="#181c1a"/>
+            <circle cx="24" cy="76" r="4" fill="#181c1a"/>
+            <circle cx="54" cy="20" r="4" fill="#181c1a"/>
+            <circle cx="54" cy="76" r="4" fill="#181c1a"/>
+            <line x1="54" y1="20" x2="78" y2="20" stroke="#181c1a" stroke-width="2.5"/>
+            <line x1="54" y1="76" x2="78" y2="76" stroke="#181c1a" stroke-width="2.5"/>
+          </svg>
+
+          <div class="metal-toggle pos-0" id="toggleP2" title="Кликните для переключения положения П₂">
+            <div class="nut"></div>
+            <div class="bat"></div>
+          </div>
+
+          <div class="p2-positions" id="p2Btns">
+            <button type="button" class="p2-pos-btn" data-pol="1">Вверх (+ / α')</button>
+            <button type="button" class="p2-pos-btn active" data-pol="0">Среднее (0)</button>
+            <button type="button" class="p2-pos-btn" data-pol="-1">Вниз (− / α'')</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tg-visual-group">
+        <canvas id="coilFrontCanvas" width="230" height="260"></canvas>
+        <div class="compass-zoom-card">
+          <div class="compass-zoom-title">Компас (вид сверху, 0–90°)</div>
+          <canvas id="compassTopCanvas" width="205" height="205"></canvas>
+          <div style="display:flex; align-items:center; justify-content:center; gap:6px; margin-top:4px; font-size:11px;">
+            <span>Поворот Т.Г.: <b id="coilDegLbl">0°</b></span>
+            <input type="range" id="coilRotSlider" min="-30" max="30" value="0" style="width:70px;">
+            <button type="button" class="mini-btn" id="zeroCoilBtn">0°</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="variants-paper">
+      <div class="variants-title">Ток в катушке тангенсгальванометра, в мА (кликните по строке или ячейке тока)</div>
+      <div id="variantsContainer"></div>
+    </div>
+  </div>
+
+  <!-- ПРАВАЯ ЗОНА: Трафарет D=15 см, N=65 и таблица тангенсов -->
+  <div class="right-zone">
+    <div class="stencil-specs">
+      <div class="big-text">ДИАМЕТР = 15 СМ</div>
+      <div class="big-text" style="margin-top:4px;">N = 65</div>
+    </div>
+    <div class="bradys-paper">
+      <div class="bradys-header">Т А Н Г Е Н С Ы</div>
+      <div class="bradys-scroll" id="bradysContainer"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ЖУРНАЛ ИЗМЕРЕНИЙ И РАСЧЕТОВ -->
+<div class="notebook-panel">
+  <div class="nb-toolbar">
+    <div>
+      <strong style="font-size:15px;">Журнал наблюдений и расчетов (Лабораторная работа № 1)</strong>
+      <div style="font-size:12px; color:#475569;">Формула: H<sub>г</sub> = (J · N) / (2R · tg α<sub>ср</sub>), где R = 0.075 м (D = 15 см), N = 65</div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-pdf" id="btnOpenPdf">Методичка (PDF)</button>
+      <input type="file" id="pdfFileInput" accept="application/pdf" style="display:none;">
+      <button type="button" class="btn" id="btnRecordRight">Записать α' (вправо)</button>
+      <button type="button" class="btn btn-amber" id="btnRecordLeft">Записать α'' (влево)</button>
+      <button type="button" class="btn btn-emerald" id="btnAutoVariant">Выполнить выбранный вариант</button>
+      <button type="button" class="btn btn-slate" id="btnExportCsv">Скачать CSV</button>
+      <button type="button" class="btn btn-rose" id="btnClear">Очистить</button>
+    </div>
+  </div>
+
+  <div class="live-bar">
+    <span>Питание K: <b id="statusK" style="color:#be123c;">ВЫКЛ</b></span>
+    <span>Полярность П₂: <b id="statusP2">0 (среднее)</b></span>
+    <span>Ток J: <b id="statusJ">0 мА (0.000 А)</b></span>
+    <span>Отклонение стрелки α: <b id="statusAlpha">0.0°</b></span>
+    <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:600; color:#1e293b;">
+      <input type="checkbox" id="chkRandomError" style="cursor:pointer;"> Случайная погрешность (0.1°–0.5°)
+    </label>
+    <span style="margin-left:auto;">Среднее H<sub>г ср</sub>: <b id="statusHgMean" style="color:#047857; font-size:16px;">—</b></span>
+  </div>
+
+  <div id="reportContainer"></div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА PDF -->
+<div class="pdf-modal" id="pdfModal" style="display:none;">
+  <div class="pdf-window">
+    <div class="pdf-header">
+      <strong id="pdfTitle">Методические указания — Лабораторная работа № 1</strong>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="button" class="btn btn-slate" id="btnPickPdf">Выбрать PDF с компьютера</button>
+        <a class="btn" id="btnNewTabPdf" href="metodichka_1.pdf" target="_blank" style="text-decoration:none;">В новой вкладке</a>
+        <button type="button" class="btn btn-rose" id="btnClosePdf">✕ Закрыть</button>
+      </div>
+    </div>
+        <embed id="pdfFrame" src="metodichka_lab1.pdf" type="application/pdf" width="100%" height="100%">
+
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

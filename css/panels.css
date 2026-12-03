@@ -1,0 +1,211 @@
+.variants-paper {
+  background: var(--paper);
+  border: 1.5px solid #7f857e;
+  box-shadow: 2px 3px 8px rgba(0,0,0,0.2);
+  padding: 6px 8px;
+  margin-top: 8px;
+  width: 100%;
+  max-width: 540px;
+}
+.variants-title {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #111;
+}
+.var-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: center;
+}
+.var-table th, .var-table td {
+  border: 1px solid #444;
+  padding: 2px 3px;
+}
+.var-table tr.selected-var {
+  background: #fde047;
+  font-weight: bold;
+}
+.var-table td.cur-cell { cursor: pointer; }
+.var-table td.cur-cell:hover {
+  background: #93c5fd;
+  font-weight: bold;
+}
+
+.bradys-paper {
+  background: var(--paper);
+  border: 1.5px solid #7f857e;
+  box-shadow: 2px 4px 10px rgba(0,0,0,0.22);
+  padding: 6px;
+  width: 100%;
+}
+.bradys-header {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+.bradys-scroll {
+  max-height: 430px;
+  overflow-y: auto;
+  border: 1px solid #555;
+}
+.bradys-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 9px;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+}
+.bradys-table th, .bradys-table td {
+  border: 1px solid #666;
+  padding: 1.5px 1px;
+}
+.bradys-table th {
+  background: #e5e2d5;
+  position: sticky;
+  top: 0;
+}
+.bradys-table tr.highlight-deg {
+  background: #bbf7d0;
+  font-weight: bold;
+}
+
+.notebook-panel {
+  width: 100%;
+  max-width: 1260px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin-top: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+.nb-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e2e8f0;
+  margin-bottom: 12px;
+}
+
+.btn {
+  background: #1d4ed8;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn:hover { background: #1e40af; }
+.btn-pdf { background: #6d28d9; }
+.btn-pdf:hover { background: #5b21b6; }
+.btn-emerald { background: #047857; }
+.btn-emerald:hover { background: #065f46; }
+.btn-amber { background: #b45309; }
+.btn-amber:hover { background: #92400e; }
+.btn-slate { background: #475569; }
+.btn-slate:hover { background: #334155; }
+.btn-rose { background: #be123c; }
+.btn-rose:hover { background: #9f1239; }
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: center;
+}
+.report-table th, .report-table td {
+  border: 1px solid #334155;
+  padding: 7px 6px;
+}
+.report-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+
+.live-bar {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.live-bar b { color: #0f172a; font-family: monospace; font-size: 14px; }
+
+.pdf-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.78);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.pdf-window {
+  width: 100%;
+  max-width: 1050px;
+  height: 90vh;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+}
+.pdf-header {
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
+}
+#pdfFrame { width: 100%; height: 100%; border: none; background: #334155; }
+
+/* Адаптация таблиц, кнопок и окна PDF для смартфона */
+@media (max-width: 768px) {
+  .variants-paper { overflow-x: auto; }
+  .var-table { min-width: 360px; font-size: 10px; }
+
+  .notebook-panel { padding: 12px 10px; }
+  .nb-toolbar .btn {
+    flex: 1 1 45%;
+    text-align: center;
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+
+  .live-bar {
+    gap: 8px 14px;
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+
+  #reportContainer { overflow-x: auto; }
+  .report-table { min-width: 540px; font-size: 12px; }
+
+  .pdf-modal { padding: 6px; }
+  .pdf-window { height: 94vh; }
+  .pdf-header { padding: 8px 10px; font-size: 12px; }
+}
+
