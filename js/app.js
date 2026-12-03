@@ -16,7 +16,6 @@
     document.getElementById('statusJ').textContent = activeMa + ' мА (' + (activeMa / 1000).toFixed(3) + ' А)';
     document.getElementById('digitalHint').textContent = activeMa + ' мА';
 
-    // Блокировка кнопок записи в зависимости от положения П2 и питания K
     const canRecordRight = app.state.power && app.state.polarity === 1 && app.state.targetMa > 0;
     const canRecordLeft = app.state.power && app.state.polarity === -1 && app.state.targetMa > 0;
     document.getElementById('btnRecordRight').disabled = !canRecordRight;
@@ -27,7 +26,7 @@
     app.state.targetMa = Math.max(0, Math.min(150, Math.round(ma)));
     const angle = -135 + (app.state.targetMa / 150) * 270;
     potKnob.style.transform = 'rotate(' + angle + 'deg)';
-    app.rollJitter();
+    if (app.rollJitter) app.rollJitter();
     updateStatusLabels();
   }
 
@@ -41,14 +40,17 @@
     p2Btns.forEach(function(b) {
       b.classList.toggle('active', parseInt(b.dataset.pol, 10) === pol);
     });
-    app.rollJitter();
+    if (app.rollJitter) app.rollJitter();
     updateStatusLabels();
   }
 
-  document.getElementById('chkRandomError').addEventListener('change', function(e) {
-    app.state.randomError = e.target.checked;
-    app.rollJitter();
-  });
+  const chkRandomError = document.getElementById('chkRandomError');
+  if (chkRandomError) {
+    chkRandomError.addEventListener('change', function(e) {
+      app.state.randomError = e.target.checked;
+      if (app.rollJitter) app.rollJitter();
+    });
+  }
 
   toggleK.addEventListener('click', function() {
     app.state.power = !app.state.power;
@@ -82,7 +84,7 @@
     setPotentiometerMa(startMa + (startY - e.clientY) * 0.8);
   });
   window.addEventListener('mouseup', function() { draggingKnob = false; });
-  // Поддержка вращения ручки П1 пальцем на телефоне
+
   potKnob.addEventListener('touchstart', function(e) {
     draggingKnob = true;
     startY = e.touches[0].clientY;
@@ -94,7 +96,6 @@
     setPotentiometerMa(startMa + (startY - e.touches[0].clientY) * 0.8);
   }, { passive: false });
   window.addEventListener('touchend', function() { draggingKnob = false; });
-
 
   potKnob.addEventListener('wheel', function(e) {
     e.preventDefault();
@@ -110,58 +111,68 @@
   });
   document.getElementById('zeroCoilBtn').addEventListener('click', function() {
     app.state.coilDeg = 0;
-coilRotSlider.value = 0;
-document.getElementById('coilDegLbl').textContent = '0°';
-});
-function recordMeasurement(side) {
-const ma = app.getActiveCurrentMa();
-if (ma === 0) {
-alert('Сначала включите тумблер K, выберите полярность П₂ и установите ток ручкой П₁!');
-return;
-}
-const rawDeg = Math.abs(app.state.needleDeg - app.state.coilDeg);
-const degRounded = Math.round(rawDeg * 10) / 10;
-const currentA = ma / 1000;
-let row = app.state.rows.find(function(r) { return r.ma === ma; });
-if (!row) {
-row = { ma: ma, currentA: currentA, alphaRight: null, alphaLeft: null };
-app.state.rows.push(row);
-app.state.rows.sort(function(a, b) { return a.ma - b.ma; });
-}
-if (side === 'right') row.alphaRight = degRounded;
-else row.alphaLeft = degRounded;
-app.renderReportTable();
-}
-document.getElementById('btnRecordRight').addEventListener('click', function() { recordMeasurement('right'); });
-document.getElementById('btnRecordLeft').addEventListener('click', function() { recordMeasurement('left'); });
-document.getElementById('btnAutoVariant').addEventListener('click', function() {
-app.state.power = true;	
-toggleK.classList.add('on');
-toggleK.classList.remove('off');
-app.state.coilDeg = 0;
-coilRotSlider.value = 0;
-document.getElementById('coilDegLbl').textContent = '0°';
-const curList = app.VARIANTS_DATA[app.state.selectedVariant].filter(function(v) { return v !== null; });
-app.state.rows = new Array();
+    coilRotSlider.value = 0;
+    document.getElementById('coilDegLbl').textContent = '0°';
+  });
+
+  function recordMeasurement(side) {
+    const ma = app.getActiveCurrentMa();
+    if (ma === 0) {
+      alert('Сначала включите тумблер K, выберите полярность П₂ и установите ток ручкой П₁!');
+      return;
+    }
+    const rawDeg = Math.abs(app.state.needleDeg - app.state.coilDeg);
+    const degRounded = Math.round(rawDeg * 10) / 10;
+    const currentA = ma / 1000;
+
+    let row = app.state.rows.find(function(r) { return r.ma === ma; });
+    if (!row) {
+      row = { ma: ma, currentA: currentA, alphaRight: null, alphaLeft: null };
+      app.state.rows.push(row);
+      app.state.rows.sort(function(a, b) { return a.ma - b.ma; });
+    }
+    if (side === 'right') row.alphaRight = degRounded;
+    else row.alphaLeft = degRounded;
+
+    app.renderReportTable();
+  }
+
+  document.getElementById('btnRecordRight').addEventListener('click', function() { recordMeasurement('right'); });
+  document.getElementById('btnRecordLeft').addEventListener('click', function() { recordMeasurement('left'); });
+
+  document.getElementById('btnAutoVariant').addEventListener('click', function() {
+    app.state.power = true;
+    toggleK.classList.add('on');
+    toggleK.classList.remove('off');
+    app.state.coilDeg = 0;
+    coilRotSlider.value = 0;
+    document.getElementById('coilDegLbl').textContent = '0°';
+
+    const curList = app.VARIANTS_DATA[app.state.selectedVariant].filter(function(v) { return v !== null; });
+    app.state.rows = new Array();
+
     curList.forEach(function(ma) {
       const I = ma / 1000;
       const Hk = (I * app.CONST.TURNS_N) / (2 * app.CONST.RADIUS_M);
       const exactDeg = (Math.atan(Hk / app.CONST.TRUE_HG) * 180) / Math.PI;
-       const aRight = Math.round((exactDeg + app.getRandomStepError()) * 10) / 10;
-      const aLeft = Math.round((exactDeg + app.getRandomStepError()) * 10) / 10;
-
+      const errR = app.getRandomStepError ? app.getRandomStepError() : 0;
+      const errL = app.getRandomStepError ? app.getRandomStepError() : 0;
+      const aRight = Math.round((exactDeg + errR) * 10) / 10;
+      const aLeft = Math.round((exactDeg + errL) * 10) / 10;
       app.state.rows.push({ ma: ma, currentA: I, alphaRight: aRight, alphaLeft: aLeft });
     });
 
-setPotentiometerMa(curList[curList.length - 1]);
-setP2Polarity(1);
-updateStatusLabels();
-app.renderReportTable();
-});
-document.getElementById('btnClear').addEventListener('click', function() {
-app.state.rows = new Array();
-app.renderReportTable();
-});
+    setPotentiometerMa(curList[curList.length - 1]);
+    setP2Polarity(1);
+    updateStatusLabels();
+    app.renderReportTable();
+  });
+
+  document.getElementById('btnClear').addEventListener('click', function() {
+    app.state.rows = new Array();
+    app.renderReportTable();
+  });
+
   document.getElementById('btnExportCsv').addEventListener('click', function() {
     if (app.state.rows.length === 0) return;
 
@@ -195,17 +206,51 @@ app.renderReportTable();
     a.click();
   });
 
-// Модальное окно методички (PDF)
-const pdfModal = document.getElementById('pdfModal');
-const pdfFrame = document.getElementById('pdfFrame');
-const pdfFileInput = document.getElementById('pdfFileInput');
-const pdfTitle = document.getElementById('pdfTitle');
-const btnNewTabPdf = document.getElementById('btnNewTabPdf');
-let currentPdfUrl = null;
-document.getElementById('btnOpenPdf').addEventListener('click', function() { pdfModal.style.display = 'flex'; });
-document.getElementById('btnClosePdf').addEventListener('click', function() { pdfModal.style.display = 'none'; });
-pdfModal.addEventListener('click', function(e) { if (e.target === pdfModal) pdfModal.style.display = 'none'; });
-document.getElementById('btnPickPdf').addEventListener('click', function() { pdfFileInput.click(); });
+  // Модальное окно методички (PDF)
+  const pdfModal = document.getElementById('pdfModal');
+  const pdfFrame = document.getElementById('pdfFrame');
+  const pdfFileInput = document.getElementById('pdfFileInput');
+  const pdfTitle = document.getElementById('pdfTitle');
+  const btnNewTabPdf = document.getElementById('btnNewTabPdf');
+  let currentPdfUrl = null;
+
+  if (window.METODICHKA_PDF) {
+    try {
+      const base64Part = window.METODICHKA_PDF.split(',')[1];
+      const binaryStr = atob(base64Part);
+      const bytes = new Uint8Array(binaryStr.length);
+      for (let i = 0; i < binaryStr.length; i++) {
+        bytes[i] = binaryStr.charCodeAt(i);
+      }
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      currentPdfUrl = URL.createObjectURL(blob);
+      pdfFrame.src = currentPdfUrl;
+      btnNewTabPdf.href = currentPdfUrl;
+    } catch (err) {
+      pdfFrame.src = window.METODICHKA_PDF;
+      btnNewTabPdf.href = window.METODICHKA_PDF;
+    }
+  }
+
+  btnNewTabPdf.addEventListener('click', function(e) {
+    if (currentPdfUrl) {
+      e.preventDefault();
+      window.open(currentPdfUrl, '_blank');
+    }
+  });
+
+  document.getElementById('btnOpenPdf').addEventListener('click', function() {
+    pdfModal.style.display = 'flex';
+  });
+  document.getElementById('btnClosePdf').addEventListener('click', function() {
+    pdfModal.style.display = 'none';
+  });
+pdfModal.addEventListener('click', function(e) {
+if (e.target === pdfModal) pdfModal.style.display = 'none';
+});
+document.getElementById('btnPickPdf').addEventListener('click', function() {
+pdfFileInput.click();
+});
 pdfFileInput.addEventListener('change', function(e) {
 const file = e.target.files.item(0);
 if (!file) return;
