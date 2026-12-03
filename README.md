@@ -10,7 +10,7 @@
 файлы CSS - внешний вид и оформление
 файлы JS - логика, физика и анимации
 
-Ссылка на сайт - [https://bolnoi-main.github.io/sibgau_physics_lab1/](https://bolnoi-main.github.io/Sibgau_phyics_lab1/)
+Ссылка на сайт - https://bolnoi-main.github.io/Sibgau_phyics_lab1/
 
 КАК ПОЛЬЗОВАТЬСЯ СТЕНДОМ
 1. Включите питание тумблером K (положение «ВКЛ»).
